@@ -239,3 +239,56 @@ plt.legend()
 
 plt.tight_layout()
 plt.show()
+```
+
+<img width="712" alt="Screen Shot 2024-01-27 at 4 47 30 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/0b9b5b75-ec52-499b-84a5-8d9ddb6358a2">
+
+```python
+"""creating equations to determine the position, velocity, and acceleration of a ball dropped off of a cliff"""
+y0=50
+v = 15
+g = 9.8
+
+def height(t):
+    return y0 + v*t - 0.5*g*t**2
+
+def velocity(t):
+    return v - g*t
+
+def acceleration(t):
+    return -g*np.ones(len(t))
+
+time_values = np.linspace(0, np.sqrt(2*50/9.8), 100)
+
+# Calculate height, velocity, and acceleration for each time value
+height_values = height(time_values)
+velocity_values = velocity(time_values)
+acceleration_values = acceleration(time_values)
+
+plt.figure(figsize=(12, 8))
+
+plt.subplot(3, 1, 1)
+plt.plot(time_values, acceleration_values)
+plt.title('Acceleration vs. Time')
+plt.xlabel('Time (s)')
+plt.ylabel('Acceleration (m/s^2)')
+
+plt.subplot(3, 1, 2)
+plt.plot(time_values, velocity_values)
+plt.title('Velocity vs. Time')
+plt.xlabel('Time (s)')
+plt.ylabel('Velocity (m/s)')
+
+plt.subplot(3, 1, 3)
+plt.plot(time_values, height_values)
+plt.title('Position vs. Time')
+plt.xlabel('Time (s)')
+plt.ylabel('Height (m)')
+
+plt.tight_layout()
+plt.show()
+```
+
+<img width="1266" alt="Screen Shot 2024-01-27 at 4 48 56 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/cf43dd98-0c64-436d-89d2-cfe726ebc1dd">
+
+<img width="1252" alt="Screen Shot 2024-01-27 at 4 49 10 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/5e457cc3-8f8e-4a1f-986c-0f8b88f793cd">
