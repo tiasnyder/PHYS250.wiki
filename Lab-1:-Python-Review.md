@@ -15,6 +15,13 @@ from math import pi,cos
 print(cos(angle))
 ```
 
+## LaTex
+
+```latex
+"""printing kinematics equations in a organized format"""
+$V_f = V_i + a * t$
+```
+
 ## Formatted Printing 
 
 ```python
