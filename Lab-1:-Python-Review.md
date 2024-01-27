@@ -243,6 +243,8 @@ plt.show()
 
 <img width="712" alt="Screen Shot 2024-01-27 at 4 47 30 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/0b9b5b75-ec52-499b-84a5-8d9ddb6358a2">
 
+These figures are important because they show the different values for sine and cosine at different values of theta.
+
 ```python
 """creating equations to determine the position, velocity, and acceleration of a ball dropped off of a cliff"""
 y0=50
@@ -292,3 +294,5 @@ plt.show()
 <img width="1266" alt="Screen Shot 2024-01-27 at 4 48 56 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/cf43dd98-0c64-436d-89d2-cfe726ebc1dd">
 
 <img width="1252" alt="Screen Shot 2024-01-27 at 4 49 10 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/5e457cc3-8f8e-4a1f-986c-0f8b88f793cd">
+
+These figures are important because they go through each time increment for the ball's position, velocity, and acceleration. The different functions allow us to find each of these values over time given initial height, initial velocity, and gravity. 
