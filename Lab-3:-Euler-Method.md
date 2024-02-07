@@ -18,6 +18,16 @@ The goal of this lab is to use the Euler method to model system that are changin
     The general form of the Euler Method is N[i]=N[i-1]-(N[i-1]/tau)dt. This is useful for approximating a solution to a differential equation 
     because it forms a solution curve with line segments. 
 
+# Air Resistance Lecture 
+
+1.) The Euler Method is a first-order method for solving ODE's. It's useful in approximating solutions to differential equations.
+
+2.) More complicated forces can be modeled by adding necessary forces to the basic equations and plotting over time. 
+
+3.) For certain situations, the accuracy of the results over time become poor as we saw with the cyclist. 
+
+4.) When picking a timestep, you need to divide the maximum time by the change in time.
+
 # Overview & Important Figures 
 
 ## Radioactive Decay 
