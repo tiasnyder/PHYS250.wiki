@@ -20,13 +20,21 @@ The goal of this lab is to use the Euler method to model system that are changin
 
 # Air Resistance Lecture 
 
-1.) The Euler Method is a first-order method for solving ODE's. It's useful in approximating solutions to differential equations.
+1.) Describe the Euler method and why it is useful
 
-2.) More complicated forces can be modeled by adding necessary forces to the basic equations and plotting over time. 
+    The Euler Method is a first-order method for solving ODE's. It's useful in approximating solutions to differential equations.
 
-3.) For certain situations, the accuracy of the results over time become poor as we saw with the cyclist. 
+2.) Describe how more complicated forces can be modeled
 
-4.) When picking a timestep, you need to divide the maximum time by the change in time.
+    More complicated forces can be modeled by adding necessary forces to the basic equations and plotting over time. 
+
+3.) Describe how the accuracy of the results varies with the timestep
+ 
+    For certain situations, the accuracy of the results over time become poor as we saw with the cyclist. 
+
+4.) How do you know what timestep to use?
+
+    When picking a timestep, you need to divide the maximum time by the change in time.
 
 # Overview & Important Figures 
 
