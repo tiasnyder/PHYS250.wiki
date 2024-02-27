@@ -32,7 +32,7 @@ v0y = v0*np.sin(theta0)
 dt = 0.2
 ```
 
-## Air resistance: determining the coefficient of air resistance B2 for a cannon ball using $Fdrag = C*rho*A*v^2$
+## Air resistance: determining the coefficient of air resistance B2 for a cannon ball using Fdrag = C*rho*A*v^2
 
 ```python
 # calculate B2 here and save it as myB2
