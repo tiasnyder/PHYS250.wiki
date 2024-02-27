@@ -4,7 +4,7 @@ The goal of this lab is to use the Euler method to model system that are changin
 
 # Overview & Important Figures 
 
-## We are focusing on applying the Euler to 2D projectile motion with air resistance. The Euler method is a bit more complex here than with radioactive decay, because we will need to keep track of both the position and velocity versus time in both the x and y direction.
+We are focusing on applying the Euler to 2D projectile motion with air resistance. The Euler method is a bit more complex here than with radioactive decay, because we will need to keep track of both the position and velocity versus time in both the x and y direction.
 
 ## Entering the givens and initial conditions: 
 ```python
