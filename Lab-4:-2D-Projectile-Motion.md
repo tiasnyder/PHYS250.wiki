@@ -104,13 +104,13 @@ def calculate(x0,y0,v0x,v0y,dt,B2,m):
   return t,x,y,Vx,Vy
 ```
 
-## Running the code:
+## Running the code
 ```python
 # Call your function to run the calculation
 t,x,y,Vx,Vy = calculate(x0,y0,v0x,v0y,dt,myB2,m)
 ```
 
-## Plot the results: 
+## Plot the results
 
 Using subplots, we will plot the x-direction, the y-direction, the x-velocity, and the y-velocity versus time all in one figure.
  
@@ -143,7 +143,7 @@ plt.ylabel('Y Velocity')
 
 <img width="1006" alt="Screenshot 2024-02-27 at 5 19 12 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/62c0aaa5-f3d9-49c4-9536-0d29ae83fba4">
 
-## Exploring Range: 
+## Exploring Range
 
 We will generate a graph of x vs y for different starting angles using a loop. 
 
@@ -161,7 +161,7 @@ for theta0 in theta0_rad:
 
 <img width="547" alt="Screenshot 2024-02-27 at 5 21 00 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/d1cc5096-98b6-43a4-b8ef-d9c77966eff4">
 
-# Summary Questions: 
+# Summary Questions
 
 (1) How does the range vary with the initial angle of t? 
 
