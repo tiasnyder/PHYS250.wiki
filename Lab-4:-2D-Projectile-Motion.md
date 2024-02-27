@@ -32,7 +32,7 @@ v0y = v0*np.sin(theta0)
 dt = 0.2
 ```
 
-## Air resistance: 
+## Air resistance
 
 Determining the coefficient of air resistance B2 for a cannon ball using Fdrag = C*rho*A*v^2.
 
@@ -46,7 +46,8 @@ myB2 = C * rho * A
 print(myB2)
 ```
 
-## Y Acceleration: 
+## Y Acceleration
+
 The function for acceleration in the y-direction should input the mass and velocity of the object and the coefficient of quadratic drag term. To calculate, you need to keep track of the direction of velocity and make sure the drag force is always opposite of velocity. The function will then return acceleration.
 
 ```python
