@@ -4,9 +4,9 @@ The goal of this lab is to use the Euler method to model system that are changin
 
 # Overview & Important Figures 
 
-We are focusing on applying the Euler to 2D projectile motion with air resistance. The Euler method is a bit more complex here than with radioactive decay, because we will need to keep track of both the position and velocity versus time in both the x and y direction.
+## We are focusing on applying the Euler to 2D projectile motion with air resistance. The Euler method is a bit more complex here than with radioactive decay, because we will need to keep track of both the position and velocity versus time in both the x and y direction.
 
-Entering the givens and initial conditions: 
+## Entering the givens and initial conditions: 
 ```python
 # enter the mass, radius of cannon ball
 m = 10 # what is a good value for the mass of a cannon ball
@@ -32,7 +32,7 @@ v0y = v0*np.sin(theta0)
 dt = 0.2
 ```
 
-Air resistance: determining the coefficient of air resistance B2 for a cannon ball using $Fdrag = C*rho*A*v^2$
+## Air resistance: determining the coefficient of air resistance B2 for a cannon ball using $Fdrag = C*rho*A*v^2$
 
 ```python
 # calculate B2 here and save it as myB2
@@ -44,7 +44,7 @@ myB2 = C * rho * A
 print(myB2)
 ```
 
-The function for acceleration in the y-direction should input the mass and velocity of the object and the coefficient of quadratic drag term. To calculate, you need to keep track of the direction of velocity and make sure the drag force is always opposite of velocity. The function will then return acceleration.
+## The function for acceleration in the y-direction should input the mass and velocity of the object and the coefficient of quadratic drag term. To calculate, you need to keep track of the direction of velocity and make sure the drag force is always opposite of velocity. The function will then return acceleration.
 
 ```python
 # write your function to calculate the vertical acceleration
@@ -58,7 +58,7 @@ def accel_y(Vy,B2,m):
   return a
 ```
 
-The function for acceleration in the x-direction should input the velocity of the object and the coefficient of quadratic drag term. Other than having no gravity in the horizontal direction, calculating the acceleration should be relatively the same as in the vertical direction. The output of the function should be acceleration.
+## The function for acceleration in the x-direction should input the velocity of the object and the coefficient of quadratic drag term. Other than having no gravity in the horizontal direction, calculating the acceleration should be relatively the same as in the vertical direction. The output of the function should be acceleration.
 
 ```python
 # write your function to calculate the horizontal acceleration
@@ -71,7 +71,7 @@ def accel_x(Vx,B2):
 ```
 
 # When to stop the calculation? 
-## Our estimate of tmax is not going to work well here because of the influence of air resistance. Therefore, we need another way to figure out when to stop the calculation. Any ideas? Write your thoughts here.
+QUESTION: Our estimate of tmax is not going to work well here because of the influence of air resistance. Therefore, we need another way to figure out when to stop the calculation. Any ideas? Write your thoughts here.
 
 ANSWER: The calculation will run until the y component is less than or equal to 0. In other words, when the y component is equal to 0, it has hit the ground.
 
@@ -104,7 +104,7 @@ Running the code:
 t,x,y,Vx,Vy = calculate(x0,y0,v0x,v0y,dt,myB2,m)
 ```
 
-Plot the results: Using subplots, we will plot the x-direction, the y-direction, the x-velocity, and the y-velocity versus time all in one figure. 
+## Plot the results: Using subplots, we will plot the x-direction, the y-direction, the x-velocity, and the y-velocity versus time all in one figure. 
 ```python
 # plot your results
 plt.figure(figsize=(12,12))
@@ -150,7 +150,7 @@ for theta0 in theta0_rad:
 
 <img width="547" alt="Screenshot 2024-02-27 at 5 21 00 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/d1cc5096-98b6-43a4-b8ef-d9c77966eff4">
 
-Summary Questions: 
+# Summary Questions: 
 
 (1) How does the range vary with the initial angle of t? 
 
