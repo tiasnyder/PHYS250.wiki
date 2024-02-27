@@ -76,7 +76,7 @@ def accel_x(Vx,B2):
   return a
 ```
 
-# When to stop the calculation? 
+## When to stop the calculation? 
 QUESTION: Our estimate of tmax is not going to work well here because of the influence of air resistance. Therefore, we need another way to figure out when to stop the calculation. Any ideas? Write your thoughts here.
 
 ANSWER: The calculation will run until the y component is less than or equal to 0. In other words, when the y component is equal to 0, it has hit the ground.
