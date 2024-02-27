@@ -6,7 +6,7 @@ The goal of this lab is to use the Euler method to model system that are changin
 
 We are focusing on applying the Euler to 2D projectile motion with air resistance. The Euler method is a bit more complex here than with radioactive decay, because we will need to keep track of both the position and velocity versus time in both the x and y direction.
 
-## Entering the givens and initial conditions: 
+## Entering the givens and initial conditions
 ```python
 # enter the mass, radius of cannon ball
 m = 10 # what is a good value for the mass of a cannon ball
