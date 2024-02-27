@@ -98,7 +98,7 @@ def calculate(x0,y0,v0x,v0y,dt,B2,m):
   return t,x,y,Vx,Vy
 ```
 
-Running the code:
+## Running the code:
 ```python
 # Call your function to run the calculation
 t,x,y,Vx,Vy = calculate(x0,y0,v0x,v0y,dt,myB2,m)
