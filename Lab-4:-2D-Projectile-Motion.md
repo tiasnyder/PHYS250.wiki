@@ -32,7 +32,9 @@ v0y = v0*np.sin(theta0)
 dt = 0.2
 ```
 
-## Air resistance: determining the coefficient of air resistance B2 for a cannon ball using Fdrag = C*rho*A*v^2
+## Air resistance: 
+
+Determining the coefficient of air resistance B2 for a cannon ball using Fdrag = C*rho*A*v^2.
 
 ```python
 # calculate B2 here and save it as myB2
@@ -44,7 +46,8 @@ myB2 = C * rho * A
 print(myB2)
 ```
 
-## The function for acceleration in the y-direction should input the mass and velocity of the object and the coefficient of quadratic drag term. To calculate, you need to keep track of the direction of velocity and make sure the drag force is always opposite of velocity. The function will then return acceleration.
+## Y Acceleration: 
+The function for acceleration in the y-direction should input the mass and velocity of the object and the coefficient of quadratic drag term. To calculate, you need to keep track of the direction of velocity and make sure the drag force is always opposite of velocity. The function will then return acceleration.
 
 ```python
 # write your function to calculate the vertical acceleration
@@ -58,7 +61,9 @@ def accel_y(Vy,B2,m):
   return a
 ```
 
-## The function for acceleration in the x-direction should input the velocity of the object and the coefficient of quadratic drag term. Other than having no gravity in the horizontal direction, calculating the acceleration should be relatively the same as in the vertical direction. The output of the function should be acceleration.
+## X Acceleration
+
+The function for acceleration in the x-direction should input the velocity of the object and the coefficient of quadratic drag term. Other than having no gravity in the horizontal direction, calculating the acceleration should be relatively the same as in the vertical direction. The output of the function should be acceleration.
 
 ```python
 # write your function to calculate the horizontal acceleration
@@ -104,7 +109,10 @@ def calculate(x0,y0,v0x,v0y,dt,B2,m):
 t,x,y,Vx,Vy = calculate(x0,y0,v0x,v0y,dt,myB2,m)
 ```
 
-## Plot the results: Using subplots, we will plot the x-direction, the y-direction, the x-velocity, and the y-velocity versus time all in one figure. 
+## Plot the results: 
+
+Using subplots, we will plot the x-direction, the y-direction, the x-velocity, and the y-velocity versus time all in one figure.
+ 
 ```python
 # plot your results
 plt.figure(figsize=(12,12))
@@ -134,7 +142,9 @@ plt.ylabel('Y Velocity')
 
 <img width="1006" alt="Screenshot 2024-02-27 at 5 19 12 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/62c0aaa5-f3d9-49c4-9536-0d29ae83fba4">
 
-Exploring Range: We will generate a graph of x vs y for different starting angles using a loop. 
+## Exploring Range: 
+
+We will generate a graph of x vs y for different starting angles using a loop. 
 
 ```python
 theta0_deg = np.arange(15,90,15)
