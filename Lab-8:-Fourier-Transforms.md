@@ -85,7 +85,205 @@ plt.grid()
 plt.legend()
 ```
 
-<img width="556" alt="Screenshot 2024-03-18 at 10 54 10 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/cb2fe070-9c9a-49d7-bd76-4ddab778b997">
+<img width="562" alt="Screenshot 2024-03-18 at 10 56 36 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/787c77a3-3428-4b73-8a4b-de3fd2fdf6a4">
 
 ### Which frequencies have a significant amplitude (coefficient > 0.10)?
 
+The frequencies with a significant amplitude include 1.2, 1.4, and 1.9 Hz. 
+
+### How do these frequencies relate to the frequencies of the three waves that you used to create the summed wave?
+
+These frequencies relate to the frequencies of the three waves that were summed together because it means that each individual cosine function may have a similar frequency. 
+
+### How does the amplitude of the Fourier coefficients relate to the amplitude of the three cosine waves that were summed to create the summed wave?
+
+The amplitude of the Fourier coefficients relates to the amplitude of the three cosine waves that were summed because it relies on the relative strength of the frequency components. Therefore, if one wave has a significantly larger amplitude than the Fourier coefficient will have a larger magnitude. 
+
+## Analyzing the periodicity in sunspots
+
+```python 
+# wget command here
+!wget http://www-personal.umich.edu/~mejn/cp/data/sunspots.txt
+```
+
+```python
+# code to read in file
+# save the month as month and the number of sunspots as nspots
+data = np.loadtxt('sunspots.txt')
+
+# Extract month and number of sunspots
+month = data[:, 0]
+nspots = data[:, 1]
+```
+
+```python
+# make your graph here
+plt.figure()
+plt.plot(month,nspots,label='Number of Sunspots vs Month')
+plt.xlabel('Month')
+plt.ylabel('Number of Sunspots')
+plt.grid()
+plt.legend()
+```
+
+<img width="570" alt="Screenshot 2024-03-18 at 11 09 04 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/f7b22b4b-7a48-4f0e-8736-66d0008dea8c">
+
+### Analyze the number of sunspots using the Fourier transform 
+
+```python
+# run fft on nspots
+Y = np.fft.fft(nspots)
+```
+
+```python
+# copy code from part 2 to convert the output of fft
+
+#######################################################
+## the following code will help convert the output from
+## fft into a result we can interpret
+#######################################################
+
+n=len(t)
+
+power = np.abs(Y[1:int(n/2)])/(n/2+1) # the power
+
+# the following code converts the time array to a frequency array
+TMAX = (t[1]-t[0])*(n-1)
+df = 1/TMAX # this is the lowest frequency we can sample
+frequency=np.arange(int(n/2))*df
+
+# convert the frequency to period: period = 1/frequency
+period = 1/frequency
+
+# plot the power versus period, rather than versus frequency
+plt.figure()
+plt.plot(period[0:-1],power,label='Power vs Period')
+plt.xlabel('Period')
+plt.ylabel('Power')
+plt.grid()
+plt.legend()
+```
+
+<img width="567" alt="Screenshot 2024-03-18 at 11 10 11 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/791fa175-7298-4da2-a188-46609ba2a218">
+
+### The Fourier coefficients should indicate that there is one period that has a higher amplitude than the others. Compare this period to the period you estimated from the graph of the number of sunspots versus time. Compare your period with the known value.
+
+According to the graph above, the period with a higher amplitude is around 0.3.  From the number of sunspots versus month graph, the period seems to be about every 200 months. 
+
+## Build a Square Wave from Cosine Functions
+
+Almost every wave can be represented as a series of sine/cosine functions. We will create a square wave by summing sine waves of various frequencies and amplitudes. 
+
+```python
+T = 1 # Period is 1 sec
+a0 = 1 # no DC offset
+w0 = 2*np.pi/T
+
+# try adding 50 sine functions together
+t = np.linspace(0,4*T,400)
+sum_sin = np.zeros(len(t))
+
+for i in range(1,100,2):
+  # compute a new sine function
+  sum_sin += a0/i*np.sin(2*i*w0*t)
+
+  # plot the sine versus time
+  plt.plot(t,sum_sin)
+
+  # add the new function to the sum
+
+# plot the sumwave vs time
+plt.plot(t,sum_sin,label='Sum of Sine Waves')
+plt.xlabel('Time')
+plt.ylabel('Position of Summed Wave')
+plt.legend()
+```
+
+<img width="586" alt="Screenshot 2024-03-19 at 11 07 18 AM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/e4c1ddc9-7cff-4318-a8b7-1ac5fa83ccb0">
+
+## Analyzing Sound of Musical Instruments 
+
+We will download two sound files which play the same note on a piano and trumpet. Then, we will plot the waveforms of each. 
+
+```python
+# wget files
+!wget http://www-personal.umich.edu/~mejn/cp/data/piano.txt
+!wget http://www-personal.umich.edu/~mejn/cp/data/trumpet.txt 
+
+# load files
+piano_data = np.loadtxt('piano.txt')
+trumpet_data = np.loadtxt('trumpet.txt')
+```
+
+```python
+# plot the waveforms
+plt.figure(figsize=(10,4))
+
+plt.subplot(1,2,1)
+plt.plot(piano_data)
+plt.title('Piano')
+
+plt.subplot(1,2,2)
+plt.plot(trumpet_data)
+plt.title('Trumpet')
+```
+
+<img width="728" alt="Screenshot 2024-03-19 at 11 08 55 AM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/48dcf546-bf30-4816-bde3-deebb874e48b">
+
+### Analyze the frequency spectrum 
+
+Using the fft function, we will calculate the frequency array for the piano and trumpet. 
+
+```python
+# compute the Fourier transform
+piano = np.fft.fft(piano_data)
+trumpet = np.fft.fft(trumpet_data)
+```
+
+```python
+# convert the output from fft to a frequency spectrum
+# plot power vs frequency
+
+# piano 
+n = len(piano_data)
+power = abs(piano)
+TMAX = (len(piano))/44100
+df = 1/TMAX
+freq = np.arange(int(n/2))*df
+
+plt.figure(figsize=(10,4))
+plt.subplot(1,2,1)
+plt.plot(freq,power[:int(n/2)],label='Power vs Frequency for Piano')
+plt.xlabel('Frequency')
+plt.ylabel('Power')
+plt.legend()
+
+# trumpet
+n = len(trumpet_data)
+power = abs(trumpet)
+TMAX = (len(trumpet))/44100
+df = 1/TMAX
+freq = np.arange(int(n/2))*df
+
+plt.subplot(1,2,2)
+plt.plot(freq,power[:int(n/2)],label='Power vs Frequency for Trumpet')
+plt.xlabel('Frequency')
+plt.ylabel('Power')
+plt.legend()
+```
+
+<img width="727" alt="Screenshot 2024-03-19 at 11 10 17 AM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/9d2935a7-0e2c-4a75-b668-5c9adbc8cc87">
+
+## Questions
+
+### 1.) Discuss what one can conclude about the sound of the trumpet and piano based on their frequency spectra.
+
+Based on the frequency spectra for both the piano and trumpet, the trumpet makes a louder, more intense sound. By looking at the graph, the power that comes from the trumpet is way greater than for the piano. 
+
+### 2.) Both instruments are playing the same musical note. From your Fourier transform results, calculate what note they were playing.
+
+Based on a musical note versus frequency table found online, the instruments are playing the A4/B4 chord which is a frequency around 470 Hz.
+
+### 3.) Is the note in the audible range?
+
+According to the tone generator and sources online, the human ear can hear frequencies from 20-20,000 Hz. Therefore, this note is in the audible range. 
