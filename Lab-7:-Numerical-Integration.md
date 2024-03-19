@@ -51,6 +51,10 @@ print(f"The percent error is: {error:.2f}%")
 
 ## Impact of spacing in the x array
 
+### Describe how the accuracy of your integral changes as the size of the steps in the x direction decreases.
+
+As the size of steps in the x direction decreases from 1000 to 100, the percent error goes from 0.00% to 0.11%. Therefore, the more steps there are, the more accurate the integral will be. 
+
 ```python
 x = np.linspace(-2,2,1000)
 r = 2
