@@ -1,6 +1,6 @@
 # Goal
 
-The goal of this lab is to implement the trapezoid method of integration for different physical situations. This will allow us to approximate the integral of a given function over a certain amount of time. We will also incorporate the Monte Carlo method which approximates complex functions through random sampling. 
+The goal of this lab is to implement the trapezoid method of integration for different physical situations. This will allow us to approximate the integral of a given function over a certain amount of time. Using smaller segments will allow us to obtain the most accurate result because it will cover more of the area underneath the curve. We will also incorporate the Monte Carlo method which approximates complex functions through random sampling. The more samples that are used, the more accurate the the solution to the problem or function will be. 
 
 # Overview & Important Figures 
 
