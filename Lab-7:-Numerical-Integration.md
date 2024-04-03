@@ -96,6 +96,7 @@ print(f"The measured value of the Gaussian Distribution is: {measured:.6f}")
 error = np.abs(((expected - measured) / expected) * 100)
 print(f"The percent error is: {error:.2f}%")
 ```
+The percent error was 0.10%. 
 
 The second step is to integrate the gaussian between -2 sigma and 2 sigma.
 
@@ -113,6 +114,7 @@ print(f"The measured value of the Gaussian Distribution is: {measured:.6f}")
 error = np.abs(((expected - measured) / expected) * 100)
 print(f"The percent error is: {error:.2f}%")
 ```
+The percent error was 0.05%.
 
 The last step is to integrate the gaussian between -3 sigma and 3 sigma.
 
@@ -130,6 +132,9 @@ print(f"The measured value of the Gaussian Distribution is: {measured:.6f}")
 error = np.abs(((expected - measured) / expected) * 100)
 print(f"The percent error is: {error:.2f}%")
 ```
+The percent error was 0.13%. 
+
+By testing -sigma to sigma, -2 sigma to 2 sigma, and -3 sigma to sigma, it can be seen that the least percent error is found when using -2 sigma to 2 sigma. 
 
 ## Using python built-in functions
 
@@ -213,6 +218,8 @@ def mcintegrate(visualize=False):
 yes,no = mcintegrate(visualize=True)
 print(f"The area of a half circle using monte carlo is: {yes/(yes+no):.2f}")
 ```
+
+In the figure below, the blue dots represent the area under the curve for f(x) = (r^2 - x^2)^1/2. The red dots represent anything outside of this function. The solid black line shows the function. 
 
 <img width="868" alt="Screenshot 2024-03-18 at 10 41 26 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/4987ea2d-df3e-4ddd-b82a-dbf9b6f7ad59">
 
