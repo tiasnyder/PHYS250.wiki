@@ -1,12 +1,12 @@
 # Goals 
 
-The goal of this lab is to collect data for the position of a mass oscillating on a spring as a function of time.
+The goal of this lab is to find the position versus time of a mass oscillating on a spring. The purpose of this is to be able to see the simple harmonic motion that is demonstrated in this real life experiment. 
 
 # Overview & Important Figures (PART 1)
 
 ## Collecting Data 
 
-Obtain some position vs. time data for a simple harmonic oscillator (mass on spring).
+Obtain some position vs. time data for a mass oscillating on a spring, modelling simple harmonic motion. 
 
 ## Procedure 
 
