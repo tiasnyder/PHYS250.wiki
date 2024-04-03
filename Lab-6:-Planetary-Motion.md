@@ -1,6 +1,6 @@
 # Goal
 
-The goal of this lab is to model the motion of a planet orbiting a star. We will start by modeling the Earth's motion around the Sun, but we write the code in such a way that it can be easily adapted to model other 2-body systems.
+The goal of this lab is to model the motion of a planet orbiting a star. Initially we will model the Earth orbiting the Sun. However, this should be able to be changed so that we can model other planets in orbit. This is important so that we can see how orbits change when factors such as velocity are changed. We can also model and understand the changes of the x, y, and velocity as the total time elapsed changes.
 
 # Overview & Important Figures 
 
