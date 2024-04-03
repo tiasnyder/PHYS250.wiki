@@ -152,6 +152,8 @@ cromer = True
 t,x,y,vx,vy = main(x0,y0,v0x,v0y,tmax,dt,cromer=cromer)
 ```
 
+The figure below shows the x position versus y position of Earth orbiting the Sun which creates an ellipse. The second graph represents distance versus time for the x position, y position, and velocity where velocity is almost a straight line during the orbit. The last graph shows the velocity versus time for the x position, y position, and velocity where (again) is almost a straight line during the orbit. 
+
 <img width="1238" alt="Screenshot 2024-02-27 at 7 13 34 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/f14dbe0e-820c-4571-a3a6-c7a2d6f31602">
 
 
@@ -179,6 +181,8 @@ cromer = True
 t,x,y,vx,vy = main(x0,y0,v0x,v0y,tmax,dt,cromer=cromer)
 ```
 
+It can be seen below that the distance versus time and velocity versus time is effected when Earth's velocity increases. This is because the radius varies and the magnitude of the velocity changes depending on where the Earth is in its orbit.
+
 <img width="1235" alt="Screenshot 2024-02-27 at 7 50 42 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/189ad4d5-5a6b-412d-993c-70b4f8a6b624">
 
 Repeat the above but decrease the initial velocity by one instead. 
@@ -197,6 +201,8 @@ cromer = True
 # call main
 t,x,y,vx,vy = main(x0,y0,v0x,v0y,tmax,dt,cromer=cromer)
 ```
+
+It can be seen below that the distance versus time and velocity versus time is effected when Earth's velocity decreases. This is because the radius varies and the magnitude of the velocity changes depending on where the Earth is in its orbit.
 
 <img width="1249" alt="Screenshot 2024-02-27 at 7 51 42 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/b64f874c-7868-43ea-9786-20e419b41cea">
 
