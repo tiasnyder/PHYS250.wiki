@@ -261,6 +261,8 @@ cromer = True
 t,x,y,vx,vy = main(x0,y0,v0x,v0y,tmax,dt,cromer=cromer)
 ```
 
+All of the graphs below support the idea that the Earth is in a stable orbit if you increase the elapsed time. This is because the Earth is completing more cycles which is what is shown on each graph as more time is added. 
+
 <img width="1240" alt="Screenshot 2024-02-27 at 8 06 43 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/aa842468-93de-4991-96a1-65825c9ce577">
 
 <img width="1241" alt="Screenshot 2024-02-27 at 8 07 14 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/85412cea-d1c6-45f2-8ff7-9458d0c69dc6">
@@ -292,7 +294,7 @@ QUESTIONS:
 
 (1) does orbit stay stable when using the Euler method?
 
-ANSWER: The orbit does not stay stable with the Euler method. 
+ANSWER: The orbit does not stay stable with the Euler method. This is shown because the graph appears to be "spiraling" out of control as more time passes. 
 
 (2) describe what happens to the radius and speed over time. What does this imply about the total energy of our Earth-Sun model?
 
