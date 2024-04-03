@@ -83,7 +83,11 @@ plt.ylabel("Mean Position(m)")
 plt.title("Time vs Mean Position")
 ```
 
+This graph shows the raw data for the position versus time of the mass oscillating on the spring. 
+
 <img width="1113" alt="Screenshot 2024-02-27 at 5 55 42 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/b473c22f-80b7-49e6-b2ce-9eba466dcdab">
+
+This graph is centered around zero so that the amplitude can be clearly identified for later parts of the lab. 
 
 <img width="1114" alt="Screenshot 2024-02-27 at 5 56 14 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/005d5d52-5902-442f-89ed-0e1cb8c1bf25">
 
