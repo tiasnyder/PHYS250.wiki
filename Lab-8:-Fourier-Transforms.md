@@ -1,12 +1,12 @@
 # Goal
 
-The goal of this lab is to understand the basic idea of the fourier transform which is that almost all functions can be written as the sum of cosine and sine functions. 
+The goal of this lab is to understand the basic idea of the fourier transform which says that nearly all functions can be written as the sum of cosine and sine functions. 
 
 # Overview & Important Figures 
 
 ## Summing Cosine Functions
 
-The general form of a cosine function is f(t) = Acos(omega*t+phi). We will make three different cosine functions over the range 0 < t < 4. We must create a time array for this range with 100 steps, set the angular frequencies to [pi,2pi,4pi], set the amplitudes to [0.5,1,0.75], and the phase shifts to [pi/2,pi,3pi/2].
+The general form of a cosine function is f(t) = Acos(omega*t+phi). We will make three different cosine functions over the range 0 < t < 4. We must create a time array for this range with 100 steps, set the angular frequencies to [pi,2pi,4pi], set the amplitudes to [0.5,1,0.75], and the phase shifts to [pi/2,pi,3pi/2]. This will create three different cosine functions which can then be summed together in order to show how the Fourier Transform works. 
 
 ```python
 # use linspace to set up time array called t
@@ -47,6 +47,8 @@ plt.title('Cosine Graphs')
 plt.legend()
 ```
 
+This graph shows each of the individual cosine functions as well as sum of each function. It's important to notice the relationship between points on the summed graph versus the amplitude, frequency, et cetera on each individual function. 
+
 <img width="574" alt="Screenshot 2024-03-18 at 10 52 35 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/2c6e31f9-87ae-4fb8-a5b1-e767f5270b6f">
 
 ## Compute the Fourier Transform of the Summed Wave 
@@ -84,6 +86,8 @@ plt.ylabel('Power')
 plt.grid()
 plt.legend()
 ```
+
+This graph is important because it takes the summed wave and applies the Fourier Transform to it. In other words, this allows us to see how individual frequencies are presented in the sound. We can then take these frequencies to make necessary adjustments for signal filtering or compression. 
 
 <img width="562" alt="Screenshot 2024-03-18 at 10 56 36 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/787c77a3-3428-4b73-8a4b-de3fd2fdf6a4">
 
@@ -199,6 +203,8 @@ plt.ylabel('Position of Summed Wave')
 plt.legend()
 ```
 
+This graph allows us to see different behaviors in the graph relating to energy levels by playing around with frequencies and amplitudes. This can be seen towards the max and min of the graph which is displayed with different colors. You can also see the original sine function in blue because it appears to display the most normal pattern .
+
 <img width="586" alt="Screenshot 2024-03-19 at 11 07 18 AM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/e4c1ddc9-7cff-4318-a8b7-1ac5fa83ccb0">
 
 ## Analyzing Sound of Musical Instruments 
@@ -287,3 +293,121 @@ Based on a musical note versus frequency table found online, the instruments are
 ### 3.) Is the note in the audible range?
 
 According to the tone generator and sources online, the human ear can hear frequencies from 20-20,000 Hz. Therefore, this note is in the audible range. 
+
+## PART 2: Coding Your Own FFT
+
+```python
+def dft(y):
+  """
+  PARAMETERS
+  y: array giving amplitude at evenly spaced time intervals
+
+  RETURN
+  c: fourier coefficients
+
+  """
+  from numpy import zeros
+  from cmath import exp,pi
+
+  N = len(y)
+
+  c = np.zeros(N//2+1,complex)
+
+  for n in range(N//2+1):
+    for m in range(N):
+      c[n] += y[m]*exp(-2j*pi*m*n/N)
+
+  return c
+```
+
+```python
+# rebuild sum of 3 cosine waves here
+om = np.array([np.pi,2*np.pi,4*np.pi])
+Twave = 2*np.pi/om
+print(Twave)
+amp = [0.5,1,0.75]
+phi = [np.pi/2,np.pi,3*np.pi/2]
+phi = np.zeros(len(om))
+t = np.linspace(0,4,100)
+plt.figure()
+sumwave = np.zeros(len(t))
+for i,o in enumerate(om):
+  y = amp[i]*np.cos(om[i]*t+phi[i])
+  sumwave += y
+  plt.plot(t,y,label=f"cos wave {i}")
+plt.plot(t,sumwave,lw='3',color='k',ls='-',label='Sum',alpha=0.5)
+plt.legend()
+```
+
+This graph, similar to the one earlier in the lab, creates three new cosine functions and shows the sum of them together. 
+<img width="560" alt="Screenshot 2024-04-05 at 1 18 20 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/757f9bd5-3f62-4942-a561-e1e389fa2f06">
+
+```python
+# pass your y array into your dft function
+c = dft(sumwave)
+
+# compare the output from your function with the output from np.fft.fft
+# plot the frequency spectrum for both
+compare = fft(sumwave)
+
+plt.figure()
+plt.plot(c,label='DFT',ls='--',lw='2')
+plt.plot(compare,label='FFT',lw='1')
+plt.xlabel('Frequency')
+plt.ylabel('Power')
+plt.grid()
+plt.legend()
+```
+
+This graph takes the discrete fourier transform of the summed function by converting the signal into its frequency domain representation shown below. It can also be seen the the DFT and FFT both create the same Power versus Frequency graph. However, the DFT function takes way longer to run compared to the FFT function. 
+<img width="560" alt="Screenshot 2024-04-05 at 1 19 56 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/90a0eb1c-0c17-41e9-ad3d-9c75ba521444">
+
+## Inverse Fourier Transform
+
+The inverse fourier transform does just as it sounds. It takes the power versus frequency that was created using the fourier transform and converts it back to its original form for amplitude versus time. 
+
+```python
+Y = np.fft.rfft(sumwave)
+ynew = np.fft.irfft(Y)
+
+plt.figure()
+plt.plot(t,ynew,'ko',label='IFFT')
+plt.plot(t,sumwave,label='Original Sumwave',lw='1')
+plt.xlabel('Time')
+plt.ylabel('Amplitude')
+plt.grid()
+plt.legend()
+```
+
+The graph shows the points provided by using the inverse fourier transform function versus the original sum wave. It can be seen that all of the points from the inverse fourier function correspond to a point on the original summed wave. 
+
+<img width="573" alt="Screenshot 2024-04-05 at 1 24 54 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/1dfabb95-fd45-45e5-b699-04798d1ed738">
+
+## Filtering noise from a signal
+
+Sometimes, signals are filtered in order to obtain a more clear, neat wave. In order to successfully filter a signal, we will use the np.fft.rfft function in google colab.
+
+The function below shows how to use the np.fft.rfft function in order to clean the signal. 
+
+```python
+def filter_noise(y,fmax=10):
+  # take the fft
+  Y = np.fft.rfft(y)
+  # filter noise - any frequencies above fmax
+  n = len(t)
+  TMAX = (t[1]-t[0])*(n-1)
+  df = 1/TMAX
+  frequency = np.arange(int(n/2)+1)*df
+
+  Yfiltered = Y.copy()
+  Yfiltered[frequency >=fmax] = 0
+
+  # take the ifft of the filtered wave
+  yfiltered = np.fft.irfft(Yfiltered)
+  # return results
+  return yfiltered
+```
+
+The graph shows the unfiltered signal which has rough edges and bumps throughout it. However, after applying the function, the signal is clean and appears to be smooth all throughout.
+<img width="576" alt="Screenshot 2024-04-05 at 1 31 41 PM" src="https://github.com/tiasnyder/PHYS250/assets/93004853/5ac4a25d-4751-454e-82c7-9268f9c89787">
+
